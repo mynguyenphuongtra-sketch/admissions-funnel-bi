@@ -1,0 +1,7 @@
+channel_id,channel_name,channel_type
+FB_ADS,Facebook Ads,paid
+GG_ADS,Google Ads,paid
+WEB,Organic website,organic
+EVENT,Education fair,event
+SCHOOL,High-school visit,event
+AGENT,Education agent,partner

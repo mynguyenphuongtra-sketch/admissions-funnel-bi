@@ -1,0 +1,9 @@
+program_id,program_name,faculty,quota
+CSE,Computer Science,Engineering,60
+EEIT,Electrical Engineering and IT,Engineering,50
+MEN,Mechanical Engineering,Engineering,45
+BCE,Civil Engineering,Engineering,40
+ARC,Architecture,Engineering,30
+BBA,Business Administration,Business,70
+BFA,Finance and Accounting,Business,60
+BIO,Biotechnology,Science,30
