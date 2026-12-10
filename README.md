@@ -147,3 +147,5 @@ sql/         one file per business question
 ## Author
 
 Nguyen Phuong Tra My · [github.com/mynguyenphuongtra-sketch](https://github.com/mynguyenphuongtra-sketch)
+
+**Acknowledgement:** the synthetic data, its scripts and first drafts of the documentation were created with support from Claude (Anthropic's AI assistant). The dashboard design, build and analysis are my own.
