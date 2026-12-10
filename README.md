@@ -3,7 +3,9 @@
 Recruitment analytics for a fictional Vietnamese university, from first enquiry to enrolment.
 **All data is synthetic.** No real students, staff or institution are represented.
 
-> **Status:** in progress, started December 2026. SQL analyses first, then a Looker Studio dashboard.
+> **Status:** Looker Studio dashboard done (December 2026). SQL analyses in progress.
+>
+> **[Open the dashboard](https://datastudio.google.com/reporting/500052e8-80dc-4b62-951e-07b04caebf31)**
 
 ## Why this project
 
@@ -17,11 +19,11 @@ This project builds that view end to end:
 
 | # | Business question | Main metrics | Status |
 |---|---|---|---|
-| 1 | Where do prospective students drop out between lead and enrolment? | Stage-to-stage conversion rate | Planned |
-| 2 | Which channels bring students who convert, and at what cost? | Cost per lead, cost per application, conversion by channel | Planned |
-| 3 | Which programmes are on track against their enrolment targets? | Target attainment | Planned |
-| 4 | Which regions and provinces should recruitment prioritise? | Leads and application rate by region and province | Planned |
-| 5 | Does counsellor response time affect conversion? | First-response hours vs. application rate | Planned |
+| 1 | Where do prospective students drop out between lead and enrolment? | Stage-to-stage conversion rate | Dashboard done, SQL planned |
+| 2 | Which channels bring students who convert, and at what cost? | Cost per lead, cost per application, conversion by channel | Dashboard done, SQL planned |
+| 3 | Which programmes are on track against their enrolment targets? | Target attainment | Dashboard done, SQL planned |
+| 4 | Which regions and provinces should recruitment prioritise? | Leads and application rate by region and province | Region done in dashboard, province planned |
+| 5 | Does counsellor response time affect conversion? | First-response hours vs. application rate | Dashboard done, SQL planned |
 
 Each answer lives in [`sql/`](sql/) with the question, the query and a short reading of the result.
 
@@ -108,7 +110,30 @@ Queries use SQLite syntax. Where BigQuery (GoogleSQL) differs, the query file no
 
 ## Dashboard
 
-Looker Studio (Data Studio). Link and screenshots will be added here.
+**[Open in Looker Studio](https://datastudio.google.com/reporting/500052e8-80dc-4b62-951e-07b04caebf31)** (view only, filters by month, province, school type and programme)
+
+![Admissions funnel dashboard](docs/dashboard.png)
+
+Built from three uploads: a flat lead table (one row per lead with funnel flags), monthly channel spend,
+and programme targets. Channel cost is a blend of leads and spend joined on `channel_id`.
+
+### What the data shows
+
+*Synthetic data, so these are patterns in the sample, not facts about a real university.*
+
+| Area | Finding |
+|---|---|
+| Funnel | 800 leads → 745 contacted → 210 applied → 162 offered → 94 enrolled. The largest drop is from contacted to applied (28%). |
+| Channels | Facebook Ads brings the most leads (249) but has the lowest application rate (12.5%) and the highest cost per enrolment (15.6M VND), about 5× education agents (3.1M VND). |
+| Response time | Leads answered within 24 hours applied at 32.5%, against 14.5% for slower replies. This is a correlation, not proof of cause. |
+| Programmes | By July no programme has filled more than 37% of its quota. Architecture and Biotechnology are at 10%. |
+| Regions | The South gives 547 of 800 leads and the highest application rate (27.8%). The North gives 46 leads at 17.4%. |
+
+### Next questions
+
+1. Test a 24-hour first-reply rule and compare application rates before and after.
+2. Review Facebook Ads targeting before adding budget; compare cost per enrolment each month.
+3. Check the Architecture and Biotechnology pipelines against last year's timing.
 
 ## Repository structure
 
